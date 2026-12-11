@@ -82,18 +82,28 @@ window.portfolioCases = {
     }
   },
   'NOCAP-Extension': {
-    demo: ['Chrome 웹 스토어', 'https://chromewebstore.google.com/detail/nocap-fake-news-detector/mifcofanacplelemaflnfkjngckgojge?hl=ko'],
     facts: [['구현', 'YouTube 자막을 읽어 시청 화면에 분석 위젯을 표시합니다. 사용자는 영상을 보며 분석 결과를 함께 살펴볼 수 있습니다.']],
+    screenshots: [
+      { src: 'art/cases/nocap-youtube.webp', alt: 'YouTube에서 The Sewer Demo를 재생하며 오른쪽에 NOCAP의 판독 근거를 펼친 화면', caption: 'Chrome 웹 스토어 배포판으로 직접 촬영했습니다. 제 게임 시연 영상 위에 NOCAP의 분석 지표와 판독 근거가 함께 표시됩니다.' }
+    ],
     links: [['확장 프로그램 소개', 'https://nohseongmin.github.io/NOCAP-Extension/']]
   },
   'vs-arena': {
-    demo: ['브라우저에서 플레이', 'https://nohseongmin.github.io/vs-arena/'],
-    facts: [['재현', '시드가 같은 대결의 결과를 반복해서 볼 수 있도록 했습니다. 플레이 화면에서 시드를 공유할 수 있습니다.']]
+    demo: ['자동 대전 플레이', 'https://nohseongmin.github.io/vs-arena/legacy/'],
+    facts: [['재현', '시드가 같은 대결의 결과를 반복해서 볼 수 있도록 했습니다. 플레이 화면에서 시드를 공유할 수 있습니다.']],
+    screenshots: [
+      { src: 'art/cases/vs-arena.webp', alt: 'VS Arena 자동 대전에서 네 캐릭터의 남은 체력과 기절 효과가 표시된 순간', caption: '자동 대전 모드의 배틀로얄. 네 캐릭터가 맞붙으면 화면에 남은 체력과 상태 효과가 표시됩니다.' },
+      { src: 'art/cases/vs-arena-angler.webp', alt: 'STICK VS ANGLER에서 초록 플레이어와 파란 상대 사이로 낚싯줄이 움직이는 장면', caption: '직접 조작하는 STICK VS ANGLER 모드의 대결 장면입니다.' }
+    ],
+    links: [['STICK VS ANGLER 직접 플레이', 'https://nohseongmin.github.io/vs-arena/']]
   },
   'stonks-atlas': {
     demo: ['결과 대시보드', 'https://nohseongmin.github.io/stonks-atlas/'],
     facts: [['방법', '한국·미국 주식과 가상자산을 대상으로 전략을 검정하고 기각 근거도 남겼습니다.'], ['결과', '공개 결과의 전략 검정 620회 중 실제 운용에 채택한 전략은 0개입니다. 대시보드에서 검정 결과와 기록을 살펴볼 수 있습니다.']],
-    links: [['검정 근거 자료', 'https://github.com/nohseongmin/stonks-atlas/tree/main/evidence']]
+    screenshots: [
+      { src: 'art/cases/stonks-atlas.webp', alt: '2025년 SPY ETF 수정종가와 5거래일 이동평균. 4월에 연중 최대 낙폭 18.76%를 기록했고 12월 31일 수정종가는 678.32달러입니다.', caption: '전략 검정에 사용한 SPY의 2025년 수정종가 250거래일입니다. 아래 그래프는 각 거래일까지의 연중 고점 대비 낙폭입니다.' }
+    ],
+    links: [['차트 원자료 · SPY 일별 가격', 'https://github.com/nohseongmin/stonks-atlas/blob/main/data/us/SPY.csv'], ['검정 근거 자료', 'https://github.com/nohseongmin/stonks-atlas/tree/main/evidence']]
   },
   'pairing-buddy': {
     status: '앱 프로토타입',
@@ -103,7 +113,12 @@ window.portfolioCases = {
       ['내가 맡은 일', '팀의 기획을 총괄하고 술과 안주를 고르는 앱 사용 흐름을 설계했습니다.'],
       ['현장조사', '도쿄에서 현지 인터뷰와 상권 조사를 진행하고 추천이 필요한 상황을 검토했습니다.'],
       ['시연', '다섯 가지 취향 질문에 답하면 음식과 술의 조합을 추천받을 수 있습니다.']
-    ]
+    ],
+    screenshots: [
+      { src: 'art/cases/pairing-buddy.webp', alt: '페어링 버디에서 매운맛, 담백한 맛, 뜨끈한 국물을 선택한 취향 질문 화면', caption: '공개 시제품에서 오늘 먹고 싶은 맛과 국물 취향을 고르는 장면입니다.' },
+      { src: 'art/cases/pairing-buddy-result.webp', alt: '다섯 가지 질문에 답한 뒤 얼큰 해물탕과 생막걸리를 추천받은 결과 화면', caption: '다섯 가지 답변으로 추천받은 얼큰 해물탕과 생막걸리. 막걸리 사진은 Republic of Korea(KOCIS)의 작품입니다(CC BY-SA 2.0).' }
+    ],
+    links: [['막걸리 사진 원본과 라이선스', 'https://commons.wikimedia.org/wiki/File:Geumjeongsanseong_Makgeolli_10.jpg']]
   },
   'typing-royale': {
     status: '공개 플레이 일시 중단',

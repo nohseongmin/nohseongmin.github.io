@@ -30,24 +30,6 @@
         <code><em>function</em> solve(input) {</code><code>&nbsp; <em>return</em> input.map(step);</code><code>}</code></span>
         <span class="pm-duck-speech">어디서 막혔어?</span><span class="pm-duck-character" aria-hidden="true">🦆</span></span>`
     },
-    'NOCAP-Extension': {
-      label: '영상 자막과 자료를 읽어 브라우저에서 분석을 보여주는 기능 도식',
-      html: `<span class="pm-video-sample"><i></i><span class="pm-closed-caption">CC</span><span class="pm-subtitle">영상 자막</span></span>
-        <span class="pm-nocap-note"><strong>NOCAP</strong><small>자막 분석 위젯</small></span>`
-    },
-    'pairing-buddy': {
-      label: '술과 안주 취향을 카드로 넘기는 앱 프로토타입의 기능 예시',
-      html: `<span class="pm-pair-card pm-pair-one"><b>술</b></span><span class="pm-pair-card pm-pair-two"><b>안주</b></span>
-        <span class="pm-pair-note">취향 스와이프</span>`
-    },
-    'stonks-atlas': {
-      label: 'Stonks Atlas 프로젝트 표지',
-      html: `<span class="pm-atlas-sheet"><small>STONKS</small><strong>Atlas</strong><span class="pm-atlas-caption">Python</span></span>`
-    },
-    'vs-arena': {
-      label: '같은 시드를 공유하면 같은 대결을 재연하는 브라우저 배틀 시뮬레이터의 규칙 도식',
-      html: `<span class="pm-arena-floor"><i></i><b>VS</b><i></i></span><span class="pm-arena-note">같은 시드 · 같은 대결</span>`
-    },
     ggk: {
       label: '예시 데이터로 살펴보는 GGK 공정별 기록',
       html: `<span class="pm-order"><small>생산관리 · 예시 데이터</small><strong>공정별 작업 기록</strong>

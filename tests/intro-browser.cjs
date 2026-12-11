@@ -76,6 +76,7 @@ test('the archive features the three selected works and preserves the tracking A
   t.after(() => page.close());
   await page.goto(new URL('#projects', url).href);
   assert.equal(await page.locator('#projects-grid [data-project]').count(), 22);
+  assert.equal(await page.locator('.archive-projects [data-project]').last().getAttribute('data-project'), 'welfare-pocket');
   assert.deepEqual(await page.locator('.featured-project [data-project]').evaluateAll(
     cards => cards.map(card => card.dataset.project)
   ), ['ggk', 'albasafe', 'the-sewer']);
@@ -101,7 +102,7 @@ test('projects with private or local builds show screenshots without sending vis
   }
 });
 
-test('both project grids share their layout and the featured case screens open at full size', async t => {
+test('both project grids share their layout and case covers open at full size', async t => {
   const page = await browser.newPage();
   t.after(() => page.close());
   await page.goto(new URL('#projects', url).href);
@@ -111,13 +112,19 @@ test('both project grids share their layout and the featured case screens open a
       grids.map(grid => getComputedStyle(grid).gridTemplateColumns.split(' ').length)
     ), [columns, columns]);
   }
-  for (const slug of ['ggk', 'albasafe']) {
+  for (const slug of ['ggk', 'albasafe', 'pairing-buddy', 'vs-arena', 'NOCAP-Extension', 'stonks-atlas']) {
     const card = page.locator('[data-project="' + slug + '"]');
     const cover = await card.locator('img.project-cover').getAttribute('src');
     await card.click();
     const screens = page.locator('#project-dialog .case-screen');
-    assert.ok(await screens.count() >= 2);
+    assert.ok(await screens.count() >= (['ggk', 'albasafe'].includes(slug) ? 2 : 1));
     assert.equal(await screens.first().locator('a').getAttribute('href'), cover);
+    if (slug === 'NOCAP-Extension') {
+      const listing = await page.locator('.project-install').getAttribute('href');
+      assert.equal(new URL(listing).hostname, 'chromewebstore.google.com');
+      assert.ok(new URL(listing).pathname.endsWith('/mifcofanacplelemaflnfkjngckgojge'));
+      assert.equal(await page.locator('#project-dialog .dialog-install').getAttribute('href'), listing);
+    }
     for (const image of await screens.locator('img').all()) {
       await image.evaluate(img => img.decode());
       assert.ok(await image.evaluate(img => img.naturalWidth > 0));

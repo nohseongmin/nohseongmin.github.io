@@ -45,27 +45,27 @@
       stack: ['Kotlin', 'Jetpack Compose', 'Room', 'ML Kit']
     },
     {
-      slug: 'NOCAP-Extension', artwork: 'NOCAP-Extension', areas: ['app', 'ai'],
+      slug: 'NOCAP-Extension', areas: ['app', 'ai'],
       category: 'Chrome 확장', technology: '온디바이스 AI',
       detail: '영상을 떠나지 않고 자막 내용을 살펴볼 수 있도록 분석 결과를 브라우저 위젯으로 표시합니다.',
       stack: ['Chrome 확장', '온디바이스 AI']
     },
     {
-      slug: 'vs-arena', artwork: 'vs-arena', areas: ['game'],
+      slug: 'vs-arena', areas: ['game'],
       category: '브라우저 게임', technology: '시드 기반 시뮬레이션',
       detail: '대결을 시뮬레이션하고 시드를 공유합니다. 같은 시드를 입력하면 다른 사람도 같은 대결을 재현할 수 있습니다.',
       stack: ['JavaScript', '시드 기반 시뮬레이션']
     },
     {
-      slug: 'stonks-atlas', artwork: 'stonks-atlas', areas: ['data'],
+      slug: 'stonks-atlas', areas: ['data'],
       category: '데이터 분석', technology: 'Python',
       detail: '한국·미국 주식과 가상자산을 대상으로 투자 전략을 검정하고, 채택 및 기각 결과와 근거를 대시보드로 공개했습니다.',
       stack: ['Python', '주식시장 데이터']
     },
     {
-      slug: 'pairing-buddy', artwork: 'pairing-buddy', areas: ['app', 'planning'],
+      slug: 'pairing-buddy', areas: ['app', 'planning'],
       category: '앱 프로토타입', technology: '모바일 UI',
-      detail: '스와이프로 술과 안주에 대한 선호를 기록하는 앱을 기획했습니다. 팀의 현장조사를 바탕으로 추천이 쓰이는 상황을 구체화했습니다.',
+      detail: '매운맛이 당기는지, 국물 있는 음식을 원하는지 묻고 답변에 어울리는 술과 안주를 추천합니다. 팀의 현장조사를 바탕으로 질문과 추천 과정을 기획했습니다.',
       stack: ['앱 기획', '스와이프 UI', '현장 인터뷰']
     },
     {
@@ -205,6 +205,8 @@
       tags.setAttribute('aria-label', '사용한 기술');
       for (const tag of project.stack) tags.append(element('li', 'tech-tag', tag));
       const actions = element('div', 'dialog-actions');
+      const install = project.article.querySelector('.project-install');
+      if (install) actions.append(link(install.textContent, install.href, 'dialog-install'));
       if (study?.demo) actions.append(link(study.demo[0], study.demo[1], 'dialog-demo'));
       if (project.sourceUrl) actions.append(link(project.sourceLabel, project.sourceUrl, 'dialog-repo'));
       body.append(category, title, description, tags, actions);

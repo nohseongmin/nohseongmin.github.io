@@ -116,9 +116,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--green); outline
 .projects-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: clamp(19px,2.2vw,34px); row-gap: 40px; }
 .project-item { min-width: 0; }
 .project-card { width: 100%; display: block; padding: 0; background: transparent; border: 0; text-align: left; }
+.project-install { display: inline-flex; align-items: center; min-height: 32px; margin-top: 4px; color: var(--white); font-size: 14px; text-decoration: underline; text-underline-offset: .2em; }
 .project-image { display: block; width: 100%; overflow: hidden; border-radius: 8px; background: var(--surface); aspect-ratio: 1.76; }
 .project-cover, .dialog-art { display: block; width: 100%; }
 .project-cover { height: 100%; object-fit: contain; background: white; }
+[data-project="pairing-buddy"] .project-cover { object-fit: cover; object-position: top; }
+[data-project="vs-arena"] .project-cover { object-fit: cover; object-position: center 27%; }
 .project-card:hover .project-title, .project-card:focus-visible .project-title { text-decoration: underline; text-decoration-color: var(--primary); text-underline-offset: .18em; }
 .project-meta { display: flex; align-items: center; gap: 9px; margin-top: 16px; color: var(--muted); font-size: 13px; font-weight: 600; }
 .project-tech { font-weight: 450; }
