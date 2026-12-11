@@ -204,6 +204,12 @@ window.portfolioCases = {
       { src: 'art/cases/wallbreak-home-weapon.webp', alt: '밀수상의 무기 상자에서 대형 망치를 획득한 모습', caption: '무기 상자를 연 뒤 획득한 망치를 확인하는 화면입니다.' }
     ]
   },
+  noctone: {
+    links: [['앱 연동 가이드', 'https://noctone.pages.dev/guide/']],
+    screenshots: [
+      { src: 'art/cases/noctone.webp', alt: 'Noctone 편집 화면에 나란히 보이는 인물 일러스트 원본과 블루아워 보정 결과', caption: '기본 인물 일러스트에 블루아워를 강도 65%로 적용한 모습입니다.' }
+    ]
+  },
   'deadlane-aftershift': {
     screenshots: [
       { src: 'art/cases/deadlane-aftershift.webp', alt: '사막 도로에서 감염자 무리를 향해 달리는 차량', caption: 'Windows 0.8.4 빌드의 사막 주행 장면입니다.' },

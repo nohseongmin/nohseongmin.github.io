@@ -139,6 +139,12 @@
       category: '차량 액션', technology: 'Unity',
       detail: '차고에서 차를 고른 뒤 전장으로 나섭니다. 드리프트와 니트로로 속도를 조절하고, 주행 중 얻은 보상으로 차량을 강화할 수 있습니다.',
       stack: ['Unity', 'C#', 'Windows']
+    },
+    {
+      slug: 'noctone', areas: ['service'],
+      category: '이미지 편집', technology: '웹 스튜디오',
+      detail: '그림이나 사진을 열고 조명을 고른 뒤, 비교선을 움직여 원본과 결과를 나란히 볼 수 있습니다. 원하는 지점을 찍으면 같은 위치의 색이 어떻게 바뀌었는지 확인할 수 있고, 마음에 드는 결과는 원본 크기의 PNG로 저장할 수 있습니다.',
+      stack: ['JavaScript', 'Web Worker', 'Cloudflare Pages']
     }
   ];
 
