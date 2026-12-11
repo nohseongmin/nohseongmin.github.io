@@ -44,26 +44,31 @@ async function clickTiltedCorner(page, corner) {
   await page.mouse.click(...await cornerPoint(page, corner));
 }
 
-test('a phone visitor can download both application PDFs immediately after entry', async t => {
+test('a phone visitor can read the Notion resume and download the cover letter after entry', async t => {
   const page = await openIntro(t, { viewport: { width: 320, height: 700 }, reducedMotion: 'reduce' });
   await page.locator('#intro-card').click();
   await page.locator('#portfolio-intro').waitFor({ state: 'hidden' });
-  const docs = page.locator('.header-documents a[download]');
-  assert.equal(await docs.count(), 2);
+  const docs = page.getByRole('group', { name: '지원 서류' });
+  const resume = docs.getByRole('link', { name: '이력서', exact: true });
+  const letter = docs.getByRole('link', { name: '자기소개서', exact: true });
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
-  for (const [index, filename] of ['노성민_이력서.pdf', '노성민_자기소개서.pdf'].entries()) {
-    const link = docs.nth(index);
+  for (const link of [resume, letter]) {
     assert.ok(await link.evaluate(a => a.getBoundingClientRect().bottom <= innerHeight));
-    const [file] = await Promise.all([page.waitForEvent('download'), link.click()]);
-    assert.equal(file.suggestedFilename(), filename);
-    const stream = await file.createReadStream();
-    let prefix = Buffer.alloc(0);
-    for await (const chunk of stream) {
-      prefix = Buffer.concat([prefix, chunk]);
-      if (prefix.length >= 5) break;
-    }
-    assert.equal(prefix.subarray(0, 5).toString(), '%PDF-');
   }
+  const [file] = await Promise.all([page.waitForEvent('download'), letter.click()]);
+  assert.equal(file.suggestedFilename(), '노성민_자기소개서.pdf');
+  const stream = await file.createReadStream();
+  let prefix = Buffer.alloc(0);
+  for await (const chunk of stream) {
+    prefix = Buffer.concat([prefix, chunk]);
+    if (prefix.length >= 5) break;
+  }
+  assert.equal(prefix.subarray(0, 5).toString(), '%PDF-');
+
+  const resumeUrl = await page.getByRole('link', { name: '노션 이력서', exact: true }).getAttribute('href');
+  assert.ok(new URL(resumeUrl).hostname.endsWith('.notion.site'));
+  await page.route(resumeUrl, route => route.fulfill({ contentType: 'text/html', body: '' }));
+  await Promise.all([page.waitForURL(resumeUrl), resume.click()]);
 });
 
 test('the archive features the three selected works and preserves the tracking AI link', async t => {
