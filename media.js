@@ -24,71 +24,16 @@
         <span class="pm-opponent"><small>상대</small><span>지금 다시 <b data-typing-attack>모험을 함께</b> 떠나자</span></span>
         <span class="pm-game-feedback" data-typing-status>단어 순서 교란</span></span>`
     },
-    abathur: {
-      label: 'abathur 규칙집의 테스트 보고 예문을 압축하면 o200k_base 토큰 수가 13에서 9로 줄어든다.',
-      html: `<span class="pm-diff">
-        <span class="pm-diff-label"><b>/abathur</b> <span>규칙집 예문</span></span>
-        <span class="pm-diff-row"><i>−</i><span>테스트를 실행해서 42개가 <br>모두 통과했습니다</span></span>
-        <span class="pm-diff-row added"><i>+</i><strong>테스트 42개 전부 통과</strong></span>
-        <span class="pm-bench"><b>13 → 9</b> 토큰 <small>이 문장 실측 · o200k_base</small></span></span>`
-    },
-    gonggang: {
-      label: '예시 시간표 3개의 월요일 13–15시 공통 공강 표시',
-      html: `<span class="pm-timetable"><span class="pm-time-title">공통 공강 <b>월요일</b></span>
-        <span class="pm-schedule"><span></span><b>A</b><b>B</b><b>C</b>
-        <small>11:00</small><i class="busy"></i><i></i><i class="busy"></i>
-        <small>12:00</small><i></i><i class="busy"></i><i></i>
-        <small>13:00</small><i class="free"></i><i class="free"></i><i class="free"></i>
-        <small>14:00</small><i class="free"></i><i class="free"></i><i class="free"></i>
-        <small>15:00</small><i class="busy"></i><i class="busy"></i><i></i></span>
-        <span class="pm-slot-summary">3명 모두 가능 <b>13:00–15:00</b></span></span>`
-    },
     duck: {
       label: '이모지 스킨을 사용한 데스크톱 오리와 사용자 지정 말풍선 예시',
       html: `<span class="pm-desktop"><span class="pm-editor"><span class="pm-tab">debug.js</span>
         <code><em>function</em> solve(input) {</code><code>&nbsp; <em>return</em> input.map(step);</code><code>}</code></span>
         <span class="pm-duck-speech">어디서 막혔어?</span><span class="pm-duck-character" aria-hidden="true">🦆</span></span>`
     },
-    gardener: {
-      label: 'Git Gardener의 실제 daily-tangle 변경에서 wasClear를 prevPairs로 변경한 코드',
-      html: `<span class="pm-git"><span class="pm-git-repo">daily-tangle <b>/ game.js</b></span>
-        <span class="pm-git-code"><code><i>−</i> const <em>wasClear</em> =</code><code class="pm-indent">state.crossPairs;</code>
-        <code><i>+</i> const <strong>prevPairs</strong> =</code><code class="pm-indent">state.crossPairs;</code></span>
-        <span class="pm-git-strip">Issue → Pull request <b>49초</b></span></span>`
-    },
-    tracking: {
-      label: '선정 모델별 3초 후 거리 기준 성공률. LSTM 73.65, GRU 72.69, MLP 69.32퍼센트',
-      html: `<span class="pm-benchmark"><span class="pm-test-header">3초 후 위치 예측 <small>테스트 성공률</small></span>
-        <span class="pm-score"><b>LSTM</b><span><i style="width:73.65%"></i></span><strong>73.65%</strong></span>
-        <span class="pm-score"><b>GRU</b><span><i style="width:72.69%"></i></span><strong>72.69%</strong></span>
-        <span class="pm-score"><b>MLP</b><span><i style="width:69.32%"></i></span><strong>69.32%</strong></span>
-        <small class="pm-test-note">ESTA · 거리 오차 250 좌표 단위 이내</small></span>`
-    },
-    'mixtape-studio': {
-      label: '여러 트랙을 이어 하나의 MP3로 내보내는 기능 도식',
-      html: `<span class="pm-mix-sheet"><span class="pm-mix-title"><strong>Mixtape</strong><small>오디오 편집</small></span>
-        <span class="pm-track-line"><b>A</b><i></i></span><span class="pm-track-line"><b>B</b><i></i></span>
-        <span class="pm-mix-out"><span>무음 구간 정리</span><strong>MP3</strong></span></span>`
-    },
-    'claude-code-silent-mode': {
-      label: 'Claude Code의 진행 설명을 줄이고 작업 결과 한 줄을 남기는 동작 예시',
-      html: `<span class="pm-console"><span class="pm-console-head">CLAUDE CODE <b>SILENT MODE</b></span>
-        <span class="pm-muted-lines" aria-hidden="true"><i></i><i></i><i></i></span>
-        <strong class="pm-receipt">작업 결과 한 줄<span>▍</span></strong></span>`
-    },
-    'claude-skill-finder': {
-      label: '설치된 스킬부터 공식 카탈로그, 커뮤니티와 GitHub로 이어지는 scout 검색 순서',
-      html: `<span class="pm-find"><code>scout</code><span class="pm-search-route"><b>설치된 스킬</b><b>공식 카탈로그</b><b>커뮤니티 · GitHub</b></span></span>`
-    },
     'NOCAP-Extension': {
       label: '영상 자막과 자료를 읽어 브라우저에서 분석을 보여주는 기능 도식',
       html: `<span class="pm-video-sample"><i></i><span class="pm-closed-caption">CC</span><span class="pm-subtitle">영상 자막</span></span>
         <span class="pm-nocap-note"><strong>NOCAP</strong><small>자막 분석 위젯</small></span>`
-    },
-    VibeGuard: {
-      label: 'AI가 생성한 코드 및 패키지 이름을 점검하는 방어 도구의 검사 범위',
-      html: `<span class="pm-review-sheet"><span class="pm-review-ribbon">VibeGuard</span><strong>코드 점검</strong>
-        <span class="pm-review-line"><i></i>보안 취약점</span><span class="pm-review-line"><i></i>패키지 이름 검증</span></span>`
     },
     'pairing-buddy': {
       label: '술과 안주 취향을 카드로 넘기는 앱 프로토타입의 기능 예시',
@@ -99,72 +44,53 @@
       label: 'Stonks Atlas 프로젝트 표지',
       html: `<span class="pm-atlas-sheet"><small>STONKS</small><strong>Atlas</strong><span class="pm-atlas-caption">Python</span></span>`
     },
-    'songeum-lab': {
-      label: '브라우저에서 손금을 처리하는 웹 프로토타입의 기능 도식',
-      html: `<span class="pm-palm-lines"><i></i><i></i><i></i></span><span class="pm-palm-title"><strong>손금<span>연구소</span></strong><small>브라우저 안에서 분석</small></span>`
-    },
     'vs-arena': {
       label: '같은 시드를 공유하면 같은 대결을 재연하는 브라우저 배틀 시뮬레이터의 규칙 도식',
       html: `<span class="pm-arena-floor"><i></i><b>VS</b><i></i></span><span class="pm-arena-note">같은 시드 · 같은 대결</span>`
     },
-    Refuel: {
-      label: '로컬 사용 기록으로 Claude Code의 5시간 사용 구간을 살펴보는 모니터',
-      html: `<span class="pm-refuel-clock"><strong>5<span>h</span></strong></span><span class="pm-refuel-note"><b>Refuel</b><small>Claude Code<br>사용 구간 모니터</small></span>`
+    ggk: {
+      label: '예시 데이터로 살펴보는 GGK 공정별 기록',
+      html: `<span class="pm-order"><small>생산관리 · 예시 데이터</small><strong>공정별 작업 기록</strong>
+        <span class="pm-order-head"><span>작업 단계</span><span>기록 건수</span></span>
+        <span class="pm-order-row">Make &amp; Pack <b data-count>8</b></span><span class="pm-order-row">Pick &amp; Pack <b data-count>5</b></span>
+        <span class="pm-order-row">Wash &amp; Pack <b data-count>3</b></span></span>`
     },
-    'coding-rules': {
-      label: '코딩 규칙 문서와 커밋 전 체크리스트',
-      html: `<span class="pm-rules-page"><small>RULES.md</small><strong>코딩 규칙</strong>
-        <span>□ &nbsp;설정값 분리</span><span>□ &nbsp;프로젝트 관례 확인</span><span>□ &nbsp;오류 처리</span></span>`
+    albasafe: {
+      label: '러시아어 구인 공고 등록, 구직자 열람, 지원서 작성 흐름',
+      html: `<span class="pm-workflow"><small>AlbaSafe</small><strong lang="ru">Вакансии</strong>
+        <span>고용주 공고 등록</span><span>구직자 공고 열람</span><span>모의 지원서 작성</span></span>`
     },
-    python: {
-      label: 'Python 학습 저장소 표지',
-      html: `<span class="pm-python-sheet"><code>&gt;&gt;&gt;</code><strong>Python</strong><small>학습 기록</small></span>`
+    welfare: {
+      label: '복지주머니 서비스 제안서의 프로젝트 표지',
+      html: `<span class="pm-workflow"><small>2025 피우다</small><strong>복지주머니</strong><span>서비스 기획안</span></span>`
     },
-    'tic-tac-toe-plus': {
-      label: '얼티밋 틱택토 게임 구상. 중첩된 판 구조를 나타낸 도식.',
-      html: `<span class="pm-ttt-grid">${['×','','○','','×','','○','',''].map(mark => '<i>' + mark + '</i>').join('')}</span>
-        <span class="pm-ttt-legend"><strong>× / ○</strong><small>얼티밋 틱택토<br>게임 구상</small></span>`
-    },
-    ophey: {
-      label: '음원을 패드에서 재생하는 강남스타일 밈 사운드보드 예시',
-      html: `<span class="pm-ophey"><span class="pm-pad-name"><b>옵</b><b>헤이</b></span><span class="pm-pad-grid">
-        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>`
-    },
-    tangle: {
-      label: '매듭 퍼즐 예시. 양쪽 대각선 한 쌍이 교차한다.',
-      html: `<span class="pm-puzzle"><span class="pm-puzzle-head">Daily Tangle <small>교차 1쌍</small></span><span class="pm-board"></span></span>`
+    veilmark: {
+      label: '이미지의 메시지, 배포본 식별자, 픽셀 변경 여부를 확인하는 세 가지 검증',
+      html: `<span class="pm-workflow"><small>VeilMark</small><strong>이미지 검증</strong>
+        <span>메시지 복호화</span><span>배포본 식별</span><span>픽셀 서명 확인</span></span>`
     }
   };
 
-  function drawPuzzle(board) {
-    const points = [[18, 24], [49, 12], [75, 27], [78, 72], [49, 88], [19, 70]];
-    const segments = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [0, 3], [2, 5]];
-    const canvas = document.createElement('canvas');
-    canvas.width = 640;
-    canvas.height = 270;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    const coords = points.map(([x, y]) => [x * 6.4, y * 2.7]);
-    ctx.lineCap = 'round';
-    for (const [a, b] of segments) {
-      const diagonal = a === 0 && b === 3 || a === 2 && b === 5;
-      ctx.beginPath();
-      ctx.moveTo(...coords[a]);
-      ctx.lineTo(...coords[b]);
-      ctx.lineWidth = diagonal ? 5 : 3;
-      ctx.strokeStyle = diagonal ? '#ec48bd' : '#9cabe9';
-      ctx.stroke();
-    }
-    coords.forEach(([x, y]) => {
-      ctx.beginPath();
-      ctx.arc(x, y, 12, 0, Math.PI * 2);
-      ctx.fillStyle = '#c7ccff';
-      ctx.fill();
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = '#5865f2';
-      ctx.stroke();
+  function enableDateFilter(el) {
+    const sample = { '2025.07.07': [8, 5, 3], '2025.07.08': [4, 7, 6] };
+    const label = document.createElement('label');
+    label.className = 'pm-date-filter';
+    label.textContent = '작업일 선택';
+    const select = document.createElement('select');
+    for (const date of Object.keys(sample)) select.add(new Option(date, date));
+    label.append(select);
+    el.append(label);
+    const counts = el.querySelectorAll('[data-count]');
+    const output = document.createElement('output');
+    output.className = 'front-accessible';
+    output.setAttribute('aria-live', 'polite');
+    el.append(output);
+    select.addEventListener('change', () => {
+      const values = sample[select.value];
+      counts.forEach((count, index) => { count.textContent = values[index]; });
+      output.textContent = select.value + ' 작업 기록, Make & Pack ' + values[0] + '건, Pick & Pack ' + values[1] +
+        '건, Wash & Pack ' + values[2] + '건';
     });
-    board.append(canvas);
   }
 
   function enableReplay(el) {
@@ -217,7 +143,7 @@
     frame.setAttribute('aria-label', scene.label);
     frame.innerHTML = scene.html;
     el.append(frame);
-    if (key === 'tangle') drawPuzzle(frame.querySelector('.pm-board'));
+    if (key === 'ggk' && detail) enableDateFilter(el);
     if (key === 'typing' && detail) enableReplay(el);
     return el;
   };

@@ -34,6 +34,21 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--green); outline
 .site-header nav a:hover, .footer-link:hover { color: var(--link); text-decoration: underline; }
 .git-link { gap: 6px; }
 .git-link svg { width: 16px; height: 16px; }
+.header-inner { gap: 20px; }
+.header-inner nav { margin-left: auto; }
+.header-documents { display: flex; gap: 8px; }
+.header-documents a {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+  min-height: 42px; padding: 8px 14px; border: 1px solid var(--muted); border-radius: 6px;
+  font-size: 14px; font-weight: 700; white-space: nowrap;
+}
+.header-documents a:first-child { background: var(--white); border-color: var(--white); color: var(--canvas); }
+.header-documents a:hover { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 760px) {
+  .header-inner { flex-wrap: wrap; padding-block: 12px; row-gap: 12px; }
+  .header-documents { width: 100%; }
+  .header-documents a { flex: 1; padding-inline: 6px; }
+}
 .card-stage {
   isolation: isolate; overflow: hidden;
   background: radial-gradient(ellipse at 56% 65%, rgb(88 101 242 / 32%), transparent 53%),
@@ -109,6 +124,21 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--green); outline
 .project-tech::before { content: "/"; color: var(--muted); margin-right: 9px; }
 .project-title { margin: 6px 0; font-size: clamp(23px,1.9vw,29px); line-height: 1.2; letter-spacing: -.045em; font-weight: 720; }
 .project-summary { margin: 0; font-size: 16px; line-height: 1.57; word-break: keep-all; color: var(--muted); }
+.project-group + .project-group { margin-top: clamp(40px,6vw,80px); }
+.project-group-title { margin: 0 0 18px; color: var(--muted); font-size: 17px; font-weight: 650; }
+.project-context { display: flex; flex-wrap: wrap; gap: 3px 12px; margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.project-period { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.featured-project .project-title { text-wrap: balance; word-break: keep-all; }
+.archive-projects { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 0; }
+.archive-projects .project-item { padding: 19px 0; border-top: 1px solid var(--rule); }
+.archive-projects .project-card { display: grid; grid-template-columns: 78px minmax(0,1fr); column-gap: 16px; align-content: start; }
+.archive-projects .project-image { grid-column: 1; grid-row: 1 / span 4; align-self: start; }
+.archive-projects .project-meta, .archive-projects .project-title, .archive-projects .project-summary,
+.archive-projects .project-context, .archive-projects .project-source { grid-column: 2; }
+.archive-projects .project-meta { margin: 0; font-size: 12px; }
+.archive-projects .project-title { margin: 3px 0 5px; font-size: 20px; }
+.archive-projects .project-summary { font-size: 14px; }
+.archive-projects .project-context { margin-top: 5px; }
 footer { border-top: 1px solid var(--rule); background: var(--surface); }
 .footer-inner { padding-block: clamp(36px,4.5vw,68px); display: flex; justify-content: space-between; align-items: end; gap: 20px; }
 .footer-inner h2 { margin: 0 0 9px; color: var(--muted); font-size: 15px; font-weight: 650; }
@@ -154,6 +184,8 @@ body:has(#project-dialog[open]) { overflow: hidden; }
   .archive-heading { margin-bottom: 22px; }
   .archive-heading h2 { font-size: clamp(29px,7.5vw,39px); }
   .projects-grid { grid-template-columns: minmax(0,1fr); row-gap: 30px; }
+  .archive-projects { row-gap: 0; }
+  .archive-projects .project-card { grid-template-columns: 62px minmax(0,1fr); column-gap: 12px; }
   .card-back { grid-template-columns: 32% 68%; padding-inline: 5.5%; }
   .back-copy p { line-height: 1.4; }
   .back-key { margin-top: 2cqw; }
@@ -162,6 +194,8 @@ body:has(#project-dialog[open]) { overflow: hidden; }
   .dialog-body { padding: 20px; }
 }
 @media (max-width: 370px) {
+  .header-documents a { font-size: 13px; min-width: 0; }
+  .header-documents a span { display: none; }
   .back-copy p { display: none; }
   .radar button { font-size: 10.5px; }
   .brand-latin, .brand-slash { display: none; }

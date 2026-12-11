@@ -44,6 +44,41 @@ async function clickTiltedCorner(page, corner) {
   await page.mouse.click(...await cornerPoint(page, corner));
 }
 
+test('a phone visitor can download both application PDFs immediately after entry', async t => {
+  const page = await openIntro(t, { viewport: { width: 320, height: 700 }, reducedMotion: 'reduce' });
+  await page.locator('#intro-card').click();
+  await page.locator('#portfolio-intro').waitFor({ state: 'hidden' });
+  const docs = page.locator('.header-documents a[download]');
+  assert.equal(await docs.count(), 2);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  for (const [index, filename] of ['노성민_이력서.pdf', '노성민_자기소개서.pdf'].entries()) {
+    const link = docs.nth(index);
+    assert.ok(await link.evaluate(a => a.getBoundingClientRect().bottom <= innerHeight));
+    const [file] = await Promise.all([page.waitForEvent('download'), link.click()]);
+    assert.equal(file.suggestedFilename(), filename);
+    const stream = await file.createReadStream();
+    let prefix = Buffer.alloc(0);
+    for await (const chunk of stream) {
+      prefix = Buffer.concat([prefix, chunk]);
+      if (prefix.length >= 5) break;
+    }
+    assert.equal(prefix.subarray(0, 5).toString(), '%PDF-');
+  }
+});
+
+test('the archive features the three selected works and preserves the tracking AI link', async t => {
+  const page = await browser.newPage();
+  t.after(() => page.close());
+  await page.goto(new URL('#projects', url).href);
+  assert.equal(await page.locator('#projects-grid [data-project]').count(), 12);
+  assert.deepEqual(await page.locator('.featured-project [data-project]').evaluateAll(
+    cards => cards.map(card => card.dataset.project)
+  ), ['ggk', 'albasafe', 'the-sewer']);
+  await page.goto(new URL('#project/tracking-ai', url).href);
+  await page.locator('#project-dialog[open]').waitFor();
+  assert.equal(await page.locator('#project-title').innerText(), 'theSewer');
+});
+
 for (const [corner, name] of ['top left', 'top right', 'bottom right', 'bottom left'].entries()) {
   test('click the tilted paper at ' + name, async t => {
     const page = await openIntro(t, { viewport: { width: 1280, height: 860 } });

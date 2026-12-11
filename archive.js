@@ -2,157 +2,83 @@
   'use strict';
 
   const areas = {
-    all: '전체',
-    app: '앱·SW',
-    game: '게임',
-    skills: 'Claude 스킬',
-    service: '웹 서비스',
-    ai: 'AI 실험',
-    automation: '개발 자동화'
+    all: '전체', app: '앱·SW', game: '게임', service: '웹 서비스',
+    ai: 'AI 실험', planning: '서비스 기획', data: '데이터'
   };
 
-  const aliases = { desktop: 'app', mobile: 'app' };
+  const aliases = { desktop: 'app', mobile: 'app', skills: 'planning', automation: 'data' };
   const projects = [
     {
-      slug: 'SlideIt', artwork: 'slideit', areas: ['app'],
-      category: '모바일 앱', technology: 'Android',
-      detail: '명함에 담을 정보를 직접 편집하고, 손짓으로 상대에게 건넵니다. 카메라로 읽은 종이 명함도 함께 보관하고 검색할 수 있습니다.',
-      stack: ['Kotlin', 'Jetpack Compose', 'Room', 'ML Kit']
+      slug: 'ggk', artwork: 'ggk', areas: ['service', 'data'],
+      category: '산학협력', technology: '생산관리',
+      detail: '생산 단계마다 현장에서 등록한 작업 기록을 관리 화면에서 조회합니다.',
+      stack: ['공정 관리', '웹 UI', '날짜 필터']
     },
     {
-      slug: 'the-sewer', artwork: 'the-sewer', areas: ['game'],
-      category: '공포 게임', technology: '데모',
-      detail: '하수도를 배경으로 한 공포 게임입니다. 데모 플레이를 영상으로 공개했습니다.',
-      stack: ['공포', '게임 데모']
+      slug: 'albasafe', artwork: 'albasafe', areas: ['service', 'planning'],
+      category: '구인·구직', technology: '웹 프로토타입',
+      detail: '고용주와 구직자가 각각 어떤 화면이 필요한지를 공고 한 건의 등록과 지원 흐름으로 보여줍니다.',
+      stack: ['HTML', 'CSS', 'JavaScript', 'localStorage']
     },
     {
-      slug: 'typing-royale', artwork: 'typing', areas: ['game'],
-      category: '웹 게임', technology: 'JavaScript',
-      detail: '문장 하나를 완성할 때마다 상대가 입력 중인 문장의 글자나 단어 순서를 바꿉니다. 20초마다 한 명씩 탈락하는 타자 배틀로얄입니다.',
-      stack: ['JavaScript', 'Cloudflare Workers', 'Durable Objects'],
-      demo: 'https://nohseongmin.github.io/typing-royale/', demoLabel: '서비스 운영 안내'
+      slug: 'the-sewer', artwork: 'the-sewer', areas: ['game', 'ai'],
+      category: '캡스톤 · 게임', technology: 'Unity',
+      detail: '하수도 통로를 이동하며 손전등으로 주변을 살피는 1인칭 게임입니다. 플레이어 이동 경로를 학습한 추적 AI를 게임에 연동했습니다.',
+      stack: ['Unity 6', 'C#', 'URP', 'HLSL', 'Python']
     },
     {
-      slug: 'abathur', artwork: 'abathur', areas: ['skills'],
-      category: 'Claude 스킬', technology: 'Python',
-      detail: '한국어 표현을 줄이기 전과 후의 토큰 수를 직접 비교합니다. 실제로 토큰을 줄인 표현과 오히려 늘어난 표현을 기록해 Claude Code의 응답 규칙을 만듭니다.',
-      stack: ['Claude Code', 'Python', 'Tokenizer']
-    },
-    {
-      slug: 'gonggang-meet', artwork: 'gonggang', areas: ['service'],
-      category: '웹 서비스', technology: 'FastAPI',
-      detail: '팀원들이 각자 시간표를 입력하면 30분 단위로 일정을 겹쳐 봅니다. 모두가 한 시간 이상 비는 구간을 찾아 회의 시간 세 곳을 추천합니다.',
-      stack: ['FastAPI', 'SQLite', 'JavaScript']
+      slug: 'welfare-pocket', artwork: 'welfare', areas: ['planning'],
+      category: '서비스 기획', technology: '공모전',
+      detail: '복지 정보를 찾는 이용자의 과정을 중심으로 팀의 제안서를 정리했습니다.',
+      stack: ['서비스 기획', '공모전 제안']
     },
     {
       slug: 'rubber-duck-debugger', artwork: 'duck', areas: ['app'],
       category: '데스크톱 앱', technology: 'Electron',
-      detail: '러버덕 디버깅에 쓰는 고무오리를 바탕화면에 올려둡니다. 클릭하면 울고, 오리의 이미지와 소리, 표시되는 문구를 내 취향대로 바꿀 수 있습니다.',
+      detail: '오리 캐릭터를 바탕화면에 띄웁니다. 클릭 소리와 이미지, 말풍선 문구를 바꿔 자신만의 디버깅 상대를 만들 수 있습니다.',
       stack: ['Electron', 'JavaScript', 'Windows']
     },
     {
-      slug: 'git-gardener', artwork: 'gardener', areas: ['automation', 'app'],
-      category: '개발 자동화', technology: 'C#',
-      detail: '관리 대상 중 가장 오래 손보지 않은 저장소를 골라 Claude Code로 개선을 시도합니다. 변경이 생기면 별도 브랜치에 커밋하고 검토할 수 있도록 PR을 엽니다.',
-      stack: ['C#', 'Claude Code', 'GitHub CLI', 'Windows']
-    },
-    {
-      slug: 'tracking-ai', artwork: 'tracking', areas: ['ai'],
-      category: 'AI 실험', technology: 'Python',
-      detail: '플레이어 이동 기록을 바탕으로 GRU, LSTM, MLP의 위치 예측을 비교합니다. 같은 조건으로 짝지은 150개 실험에서 각 모델이 3초 뒤 위치를 얼마나 가깝게 찾는지 측정했습니다.',
-      stack: ['Python', 'GRU', 'LSTM', 'MLP']
-    },
-    {
-      slug: 'daily-tangle', artwork: 'tangle', areas: ['game'],
-      category: '웹 게임', technology: 'Canvas',
-      detail: '점들을 끌어서 선이 서로 교차하지 않게 배치합니다. 매일 새 매듭이 열리고, 같은 퍼즐의 시드를 공유해 다른 사람과 풀 수 있습니다.',
-      stack: ['JavaScript', 'Canvas']
-    },
-    {
-      slug: 'mixtape-studio', artwork: 'mixtape-studio', areas: ['app'],
-      category: '오디오 도구', technology: 'MP3',
-      detail: '트랙 사이에 남는 무음을 정리한 뒤, 곡을 연달아 들을 수 있는 MP3 믹스테이프로 내보냅니다.',
-      stack: ['오디오 편집', 'MP3']
-    },
-    {
-      slug: 'claude-code-silent-mode', artwork: 'claude-code-silent-mode', areas: ['skills', 'automation'],
-      category: 'Claude Code 도구', technology: 'Claude Code',
-      detail: 'Claude Code가 작업 중에 남기는 설명을 줄입니다. 명령이 끝난 뒤에는 무엇이 달라졌는지 짧게 읽을 수 있습니다.',
-      stack: ['Claude Code']
-    },
-    {
-      slug: 'claude-skill-finder', artwork: 'claude-skill-finder', areas: ['skills', 'automation'],
-      category: 'Claude 스킬', technology: 'Markdown',
-      detail: 'scout는 설치된 스킬과 공식 제공 목록부터 확인합니다. 적절한 도구가 없으면 커뮤니티 색인과 GitHub까지 검색합니다.',
-      stack: ['Claude Code', 'Markdown', 'Python']
+      slug: 'SlideIt', artwork: 'slideit', areas: ['app'],
+      category: '모바일 앱', technology: 'Android',
+      detail: '명함에 담을 정보를 편집하고 손짓으로 상대에게 건넵니다. 카메라로 읽은 종이 명함도 함께 보관하고 검색할 수 있습니다.',
+      stack: ['Kotlin', 'Jetpack Compose', 'Room', 'ML Kit']
     },
     {
       slug: 'NOCAP-Extension', artwork: 'NOCAP-Extension', areas: ['app', 'ai'],
-      category: '브라우저 확장', technology: '온디바이스 AI',
-      detail: '유튜브를 시청하는 화면에서 자막을 읽고 AI 분석 결과를 보여주는 브라우저 확장입니다.',
-      stack: ['브라우저 확장', '온디바이스 AI']
-    },
-    {
-      slug: 'VibeGuard', artwork: 'VibeGuard', areas: ['automation'],
-      category: '개발 도구', technology: '코드 검사',
-      detail: '생성된 코드에서 취약점이 의심되는 부분을 찾고, 제안받은 패키지 이름이 실제로 쓰이는지 함께 살펴봅니다.',
-      stack: ['코드 검사', '패키지 검증']
-    },
-    {
-      slug: 'pairing-buddy', artwork: 'pairing-buddy', areas: ['app'],
-      category: '앱 프로토타입', technology: '스와이프 UI',
-      detail: '술과 안주를 카드로 보여주고 스와이프로 선호를 표현하는 앱 프로토타입입니다.',
-      stack: ['모바일 UI', '프로토타입']
-    },
-    {
-      slug: 'stonks-atlas', artwork: 'stonks-atlas', areas: ['app'],
-      category: '소프트웨어', technology: 'Python',
-      detail: 'Stonks Atlas의 코드와 변경 기록을 공개한 저장소입니다.',
-      stack: ['Python']
-    },
-    {
-      slug: 'songeum-lab', artwork: 'songeum-lab', areas: ['service'],
-      category: '웹 프로토타입', technology: '브라우저',
-      detail: '손바닥 이미지를 브라우저에서 처리해 손금을 분석하는 웹 프로토타입입니다.',
-      stack: ['브라우저 이미지 처리', '웹 UI'],
-      demo: 'https://nohseongmin.github.io/songeum-lab/', demoLabel: '손금연구소 열기'
+      category: 'Chrome 확장', technology: '온디바이스 AI',
+      detail: '영상을 떠나지 않고 자막 내용을 살펴볼 수 있도록 분석 결과를 브라우저 위젯으로 표시합니다.',
+      stack: ['Chrome 확장', '온디바이스 AI']
     },
     {
       slug: 'vs-arena', artwork: 'vs-arena', areas: ['game'],
-      category: '배틀 시뮬레이터', technology: '브라우저',
-      detail: '브라우저에서 대결을 시뮬레이션합니다. 같은 시드를 입력하면 같은 대결이 재현되어 다른 사람과 결과를 공유할 수 있습니다.',
-      stack: ['브라우저 게임', '시드 기반 시뮬레이션'],
-      demo: 'https://nohseongmin.github.io/vs-arena/', demoLabel: '대결 시뮬레이션 실행'
+      category: '브라우저 게임', technology: '시드 기반 시뮬레이션',
+      detail: '대결을 시뮬레이션하고 시드를 공유합니다. 같은 시드를 입력하면 다른 사람도 같은 대결을 재현할 수 있습니다.',
+      stack: ['JavaScript', '시드 기반 시뮬레이션']
     },
     {
-      slug: 'Refuel', artwork: 'Refuel', areas: ['app'],
-      category: '데스크톱 도구', technology: 'Claude Code',
-      detail: '내 컴퓨터에 남은 로그로 토큰 사용량과 5시간 사용 구간의 재충전 시점을 보여주는 데스크톱 모니터입니다.',
-      stack: ['Claude Code', '로컬 로그 분석']
+      slug: 'stonks-atlas', artwork: 'stonks-atlas', areas: ['data'],
+      category: '데이터 분석', technology: 'Python',
+      detail: '한국·미국 주식과 가상자산을 대상으로 투자 전략을 검정하고, 채택 및 기각 결과와 근거를 대시보드로 공개했습니다.',
+      stack: ['Python', '주식시장 데이터']
     },
     {
-      slug: 'coding-rules', artwork: 'coding-rules', areas: ['automation'],
-      category: '개발 규칙집', technology: 'Markdown',
-      detail: '설정값 하드코딩, 프로젝트 내 표기 불일치, 보안 누락을 줄이기 위한 규칙과 커밋 전 체크리스트를 모았습니다.',
-      stack: ['Markdown', '코드 리뷰', 'OWASP']
+      slug: 'pairing-buddy', artwork: 'pairing-buddy', areas: ['app', 'planning'],
+      category: '앱 프로토타입', technology: '모바일 UI',
+      detail: '스와이프로 술과 안주에 대한 선호를 기록하는 앱을 기획했습니다. 팀의 현장조사를 바탕으로 추천이 쓰이는 상황을 구체화했습니다.',
+      stack: ['앱 기획', '스와이프 UI', '현장 인터뷰']
     },
     {
-      slug: 'python', artwork: 'python', areas: ['app'],
-      category: '코드 기록', technology: 'Python',
-      detail: 'Python 코드와 변경 이력을 원본 저장소에서 살펴볼 수 있습니다.',
-      stack: ['Python']
+      slug: 'typing-royale', artwork: 'typing', areas: ['game'],
+      category: '웹 게임', technology: 'JavaScript',
+      detail: '문장 하나를 완성할 때마다 상대가 입력 중인 문장의 단어 순서를 바꿉니다. 20초마다 한 명씩 탈락하는 타자 대결입니다.',
+      stack: ['JavaScript', 'Cloudflare Workers', 'Durable Objects']
     },
     {
-      slug: 'tic-tac-toe-plus', artwork: 'tic-tac-toe-plus', areas: ['game'],
-      category: '게임 기획', technology: '규칙 설계',
-      detail: '얼티밋 틱택토를 바탕으로 확장할 게임 규칙을 README에 정리했습니다. 공개된 결과물은 기획 문서입니다.',
-      stack: ['게임 기획', '규칙 설계']
-    },
-    {
-      slug: 'ophey', artwork: 'ophey', areas: ['app'],
-      category: '사운드보드', technology: '오디오',
-      detail: '음원을 패드에 배치해 버튼을 누르면 밈 사운드가 나오는 사운드보드입니다.',
-      stack: ['오디오', '사운드보드']
+      slug: 'veilmark', artwork: 'veilmark', areas: ['service', 'data'],
+      category: '이미지 검증', technology: 'FastAPI',
+      detail: '이미지에 암호화한 메시지와 배포본 식별자를 넣고 픽셀 해시에 전자서명합니다. 세 결과를 분리해 보여주는 웹 서비스입니다.',
+      stack: ['Python', 'FastAPI', 'NumPy', 'Pillow', 'SQLite', 'Ed25519']
     }
   ];
 
@@ -173,7 +99,7 @@
     const dialog = document.getElementById('project-dialog');
     const content = document.getElementById('dialog-content');
     const closeButton = document.getElementById('dialog-close');
-    const contact = document.querySelector('#contact .mail');
+    const groups = [...grid.querySelectorAll('.project-group')];
     let returnFocus;
     let closingViaHistory = false;
     let activeArea = 'all';
@@ -212,15 +138,12 @@
       tags.setAttribute('aria-label', '사용한 기술');
       for (const tag of project.stack) tags.append(element('li', 'tech-tag', tag));
       const actions = element('div', 'dialog-actions');
-      if (project.demo) actions.append(link(project.demoLabel, project.demo, 'dialog-demo'));
-      actions.append(link(project.sourceLabel, project.sourceUrl, 'dialog-repo'));
-      const inquiry = element('a', '', '이런 작업 문의');
-      inquiry.href = contact.href.split('?')[0] + '?subject=' + encodeURIComponent(project.name + ' 관련 개발 문의');
-      actions.append(inquiry);
+      if (study?.demo) actions.append(link(study.demo[0], study.demo[1], 'dialog-demo'));
+      if (project.sourceUrl) actions.append(link(project.sourceLabel, project.sourceUrl, 'dialog-repo'));
       body.append(category, title, description, tags, actions);
       const facts = element('dl', 'case-facts');
-      const rows = [['개발', '노성민 · 1인 개발']];
-      if (study?.period) rows.push([study.periodLabel || '공개 커밋 기간', study.period]);
+      const rows = [['기간', project.period], ['역할', project.role]];
+      if (study?.event) rows.push(['참여·출품', study.event]);
       for (const [label, value] of rows.concat(study?.facts || [])) {
         facts.append(element('dt', '', label), element('dd', '', value));
       }
@@ -259,7 +182,10 @@
       const source = anchor.querySelector('.project-source');
       project.article = anchor.closest('article');
       project.name = anchor.querySelector('.project-title').textContent;
-      project.sourceUrl = anchor.href;
+      project.period = anchor.querySelector('.project-period').textContent;
+      project.role = anchor.querySelector('.project-role').textContent;
+      project.sourceUrl = anchor.hash.startsWith('#case-') ? null : anchor.href;
+      project.article.querySelector('.project-fallback')?.remove();
       project.sourceLabel = source.textContent;
       source.remove();
       anchor.href = projectPrefix + project.slug;
@@ -273,9 +199,10 @@
     function displayArea(area) {
       activeArea = area;
       const visible = area === 'all' ? projects : projects.filter(project => project.areas.includes(area));
-      grid.replaceChildren(...visible.map(project => project.article));
+      for (const project of projects) project.article.hidden = !visible.includes(project);
+      for (const group of groups) group.hidden = !group.querySelector('.project-item:not([hidden])');
       const filtered = area !== 'all';
-      archiveTitle.textContent = filtered ? areas[area] + ' 작업 ' + visible.length + '개' : '프로젝트 아카이브';
+      archiveTitle.textContent = filtered ? areas[area] + ' 작업 ' + visible.length + '개' : '프로젝트';
       counter.hidden = filtered;
       counter.textContent = filtered ? '' : '전체 ' + visible.length + '개';
       resetFilter.hidden = !filtered;
@@ -293,7 +220,8 @@
     resetFilter.addEventListener('click', () => selectProjectArea('all'));
 
     function findProject(slug) {
-      return projects.find(item => item.slug.toLowerCase() === String(slug).toLowerCase());
+      const key = String(slug).toLowerCase();
+      return projects.find(item => item.slug.toLowerCase() === (key === 'tracking-ai' ? 'the-sewer' : key));
     }
     function syncRoute() {
       const slug = location.hash.startsWith(projectPrefix) ? location.hash.slice(projectPrefix.length) : '';
@@ -302,6 +230,7 @@
         if (dialog.open) dialog.close();
         return;
       }
+      if (slug.toLowerCase() === 'tracking-ai') history.replaceState(history.state, '', projectPrefix + project.slug);
       const previous = document.activeElement;
       returnFocus = previous?.matches('a[href^="#project/"], #about-slideit') ? previous : archiveTitle;
       showProject(project);

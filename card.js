@@ -195,7 +195,7 @@
 
   const fields = [
     ['game','게임',50,5], ['service','웹 서비스',84,24], ['app','앱·SW',84,76],
-    ['skills','Claude 스킬',50,96], ['automation','자동화',15,76], ['ai','AI 실험',15,24]
+    ['planning','서비스 기획',50,96], ['data','데이터',15,76], ['ai','AI 실험',15,24]
   ];
   const radar = document.getElementById('radar');
   const radarButtons = new Map();
