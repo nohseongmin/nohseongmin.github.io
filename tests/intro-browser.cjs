@@ -112,7 +112,7 @@ test('both project grids share their layout and case covers open at full size', 
       grids.map(grid => getComputedStyle(grid).gridTemplateColumns.split(' ').length)
     ), [columns, columns]);
   }
-  for (const slug of ['ggk', 'albasafe', 'pairing-buddy', 'vs-arena', 'NOCAP-Extension', 'stonks-atlas']) {
+  for (const slug of ['ggk', 'albasafe', 'pairing-buddy', 'vs-arena', 'NOCAP-Extension', 'stonks-atlas', 'typing-royale']) {
     const card = page.locator('[data-project="' + slug + '"]');
     const cover = await card.locator('img.project-cover').getAttribute('src');
     await card.click();

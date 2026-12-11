@@ -120,7 +120,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--green); outline
 .project-image { display: block; width: 100%; overflow: hidden; border-radius: 8px; background: var(--surface); aspect-ratio: 1.76; }
 .project-cover, .dialog-art { display: block; width: 100%; }
 .project-cover { height: 100%; object-fit: contain; background: white; }
-[data-project="pairing-buddy"] .project-cover { object-fit: cover; object-position: top; }
+[data-project="pairing-buddy"] .project-cover,
+[data-project="typing-royale"] .project-cover { object-fit: cover; object-position: top; }
 [data-project="vs-arena"] .project-cover { object-fit: cover; object-position: center 27%; }
 .project-card:hover .project-title, .project-card:focus-visible .project-title { text-decoration: underline; text-decoration-color: var(--primary); text-underline-offset: .18em; }
 .project-meta { display: flex; align-items: center; gap: 9px; margin-top: 16px; color: var(--muted); font-size: 13px; font-weight: 600; }

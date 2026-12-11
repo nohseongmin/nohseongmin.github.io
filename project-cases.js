@@ -1,6 +1,7 @@
 window.portfolioCases = {
   ggk: {
     event: '게이트고메코리아 시스템 개발 공모 프로젝트',
+    sampleLabel: '예시 데이터로 작업일 바꿔보기',
     facts: [
       ['현장의 문제', '관리자가 한 비행편의 기내식 준비 상태를 알려면 부서별 수기 기록을 대조해야 했습니다. 작업자는 자기 공정을 기록하고, 관리자는 같은 비행편의 여러 공정을 한눈에 확인할 수 있는 도구가 필요했습니다.'],
       ['작업자와 관리자의 화면', 'Make & Pack, Pick & Pack, Wash & Pack 세 부서의 화면을 나눴습니다. 현장에서는 태블릿으로 해당 비행편의 작업 완료 여부를 기록하고, 관리 화면에서는 편명·목적지·출발 시각과 공정별 상태를 함께 조회합니다.'],
@@ -123,6 +124,7 @@ window.portfolioCases = {
   'typing-royale': {
     status: '공개 플레이 일시 중단',
     demo: ['연습 경기 시연 영상', 'art/cases/typing-round.mp4'],
+    sampleLabel: '문장 공격 규칙 시연 보기',
     facts: [
       ['문제', '타자 대결 중 상대의 문장을 바꾸더라도, 이미 친 내용과 막 입력하려는 단어는 그대로여야 합니다.'],
       ['설계와 구현', '입력이 끝난 구간과 다음 단어를 보호하고 그 뒤의 단어만 섞도록 구현했습니다. 방마다 Durable Object 하나가 대결 진행과 탈락을 관리합니다.'],
@@ -133,11 +135,11 @@ window.portfolioCases = {
       ['서비스 운영 안내', 'https://nohseongmin.github.io/typing-royale/'],
       ['문장 공격 규칙 구현', 'https://github.com/nohseongmin/typing-royale/blob/main/public/combat.js']
     ],
-    image: {
+    screenshots: [{
       src: 'art/cases/typing-royale.webp',
-      alt: '한국어 문장을 입력하며 두 봇과 겨루는 Typing Royale 연습 모드',
-      caption: '공개 소스의 연습 모드를 로컬에서 실행해 촬영한 화면.'
-    }
+      alt: '한국어 문장을 입력하는 게임 화면. 오른쪽에 공격 대상으로 선택한 봇 알파와 탈락 위기의 봇 베타가 보입니다.',
+      caption: '연습 모드를 로컬에서 실행했습니다. 첫 문장을 완성해 봇 알파를 공격한 뒤 다음 문장을 입력하는 순간입니다.'
+    }]
   },
   veilmark: {
     status: '이미지 검증 웹 서비스',

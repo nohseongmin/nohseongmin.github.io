@@ -228,9 +228,9 @@
         if (index === 0) facts.before(figure);
         else body.append(figure);
       }
-      if (project.slug === 'ggk') {
+      if (study?.sampleLabel) {
         const sample = element('details', 'case-sources');
-        sample.append(element('summary', '', '예시 데이터로 작업일 바꿔보기'), media(project, true));
+        sample.append(element('summary', '', study.sampleLabel), media(project, true));
         body.append(sample);
       }
       const references = (study?.links || []).filter(([, href]) => ![...actions.children].some(action => action.href === href));
