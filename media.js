@@ -55,11 +55,6 @@
         <span class="pm-order-row">Make &amp; Pack <b data-count>8</b></span><span class="pm-order-row">Pick &amp; Pack <b data-count>5</b></span>
         <span class="pm-order-row">Wash &amp; Pack <b data-count>3</b></span></span>`
     },
-    albasafe: {
-      label: '러시아어 구인 공고 등록, 구직자 열람, 지원서 작성 흐름',
-      html: `<span class="pm-workflow"><small>AlbaSafe</small><strong lang="ru">Вакансии</strong>
-        <span>고용주 공고 등록</span><span>구직자 공고 열람</span><span>모의 지원서 작성</span></span>`
-    },
     welfare: {
       label: '복지주머니 서비스 제안서의 프로젝트 표지',
       html: `<span class="pm-workflow"><small>2025 피우다</small><strong>복지주머니</strong><span>서비스 기획안</span></span>`

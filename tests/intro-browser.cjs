@@ -79,6 +79,32 @@ test('the archive features the three selected works and preserves the tracking A
   assert.equal(await page.locator('#project-title').innerText(), 'theSewer');
 });
 
+test('both project grids share their layout and the featured case screens open at full size', async t => {
+  const page = await browser.newPage();
+  t.after(() => page.close());
+  await page.goto(new URL('#projects', url).href);
+  for (const [width, columns] of [[1280, 3], [768, 2], [390, 1]]) {
+    await page.setViewportSize({ width, height: 850 });
+    assert.deepEqual(await page.locator('.projects-grid').evaluateAll(grids =>
+      grids.map(grid => getComputedStyle(grid).gridTemplateColumns.split(' ').length)
+    ), [columns, columns]);
+  }
+  for (const slug of ['ggk', 'albasafe']) {
+    const card = page.locator('[data-project="' + slug + '"]');
+    const cover = await card.locator('img.project-cover').getAttribute('src');
+    await card.click();
+    const screens = page.locator('#project-dialog .case-screen');
+    assert.ok(await screens.count() >= 2);
+    assert.equal(await screens.first().locator('a').getAttribute('href'), cover);
+    for (const image of await screens.locator('img').all()) {
+      await image.evaluate(img => img.decode());
+      assert.ok(await image.evaluate(img => img.naturalWidth > 0));
+    }
+    await page.keyboard.press('Escape');
+    await page.locator('#project-dialog').waitFor({ state: 'hidden' });
+  }
+});
+
 for (const [corner, name] of ['top left', 'top right', 'bottom right', 'bottom left'].entries()) {
   test('click the tilted paper at ' + name, async t => {
     const page = await openIntro(t, { viewport: { width: 1280, height: 860 } });

@@ -11,13 +11,13 @@
     {
       slug: 'ggk', artwork: 'ggk', areas: ['service', 'data'],
       category: '산학협력', technology: '생산관리',
-      detail: '생산 단계마다 현장에서 등록한 작업 기록을 관리 화면에서 조회합니다.',
-      stack: ['공정 관리', '웹 UI', '날짜 필터']
+      detail: '기내식이 어느 항공편의 어느 작업 단계를 통과했는지 현장 태블릿에 기록하고, 관리자가 한 화면에서 진척을 확인하는 시스템입니다.',
+      stack: ['React', '공정 추적', '관리자 대시보드']
     },
     {
-      slug: 'albasafe', artwork: 'albasafe', areas: ['service', 'planning'],
+      slug: 'albasafe', areas: ['service', 'planning'],
       category: '구인·구직', technology: '웹 프로토타입',
-      detail: '고용주와 구직자가 각각 어떤 화면이 필요한지를 공고 한 건의 등록과 지원 흐름으로 보여줍니다.',
+      detail: '키르기스스탄 청년이 단기 일자리를 찾을 때 급여와 근무 조건을 먼저 비교할 수 있도록 만든 러시아어 구인·구직 프로토타입입니다.',
       stack: ['HTML', 'CSS', 'JavaScript', 'localStorage']
     },
     {
@@ -114,7 +114,14 @@
 
     function media(project, detail = false) {
       const wrapper = element(detail ? 'div' : 'span', detail ? 'dialog-art' : 'project-image');
-      if (window.createProjectMedia) wrapper.append(window.createProjectMedia(project, detail));
+      const cover = window.portfolioCases?.[project.slug]?.screenshots?.[0];
+      if (cover && !detail) {
+        const image = element('img', 'project-cover');
+        image.src = cover.src;
+        image.alt = cover.alt;
+        image.loading = 'lazy';
+        wrapper.append(image);
+      } else if (project.artwork && window.createProjectMedia) wrapper.append(window.createProjectMedia(project, detail));
       else wrapper.append(element('span', 'media-fallback', project.name));
       return wrapper;
     }
@@ -148,6 +155,22 @@
         facts.append(element('dt', '', label), element('dd', '', value));
       }
       body.append(facts);
+      for (const [index, shot] of (study?.screenshots || []).entries()) {
+        const figure = element('figure', 'case-screen');
+        const original = link('', shot.src);
+        const image = element('img');
+        image.src = shot.src;
+        image.alt = shot.alt;
+        original.append(image);
+        figure.append(original, element('figcaption', '', shot.caption));
+        if (index === 0) facts.before(figure);
+        else body.append(figure);
+      }
+      if (project.slug === 'ggk') {
+        const sample = element('details', 'case-sources');
+        sample.append(element('summary', '', '예시 데이터로 작업일 바꿔보기'), media(project, true));
+        body.append(sample);
+      }
       const references = (study?.links || []).filter(([, href]) => ![...actions.children].some(action => action.href === href));
       if (references.length || study?.image) {
         const sources = element('details', 'case-sources');
@@ -169,7 +192,8 @@
         sources.append(list);
         body.append(sources);
       }
-      content.replaceChildren(media(project, true), body);
+      if (study?.screenshots) content.replaceChildren(body);
+      else content.replaceChildren(media(project, true), body);
       dialog.setAttribute('aria-labelledby', title.id);
       if (!dialog.open) dialog.showModal();
       dialog.scrollTop = 0;

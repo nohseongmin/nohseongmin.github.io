@@ -7,3 +7,10 @@
 .case-image { margin: 1rem 0; }
 .case-image img { display: block; width: 100%; max-height: 44dvh; object-fit: contain; }
 .case-image figcaption { margin-top: .5rem; color: var(--muted); font-size: .8125rem; }
+#project-dialog:has(.case-screen) { width: min(780px,calc(100% - 32px)); }
+#project-dialog:has(.case-screen) .dialog-title { padding-right: 36px; }
+.case-screen { margin: 24px 0 0; }
+.case-screen a, .case-screen img { display: block; }
+.case-screen img { width: 100%; height: auto; border-radius: 6px; }
+.case-screen figcaption { margin-top: 7px; color: var(--muted); font-size: 14px; line-height: 1.55; word-break: keep-all; }
+.case-sources .dialog-art { margin-top: 12px; }
