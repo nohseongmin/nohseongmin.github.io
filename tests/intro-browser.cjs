@@ -75,13 +75,30 @@ test('the archive features the three selected works and preserves the tracking A
   const page = await browser.newPage();
   t.after(() => page.close());
   await page.goto(new URL('#projects', url).href);
-  assert.equal(await page.locator('#projects-grid [data-project]').count(), 12);
+  assert.equal(await page.locator('#projects-grid [data-project]').count(), 22);
   assert.deepEqual(await page.locator('.featured-project [data-project]').evaluateAll(
     cards => cards.map(card => card.dataset.project)
   ), ['ggk', 'albasafe', 'the-sewer']);
   await page.goto(new URL('#project/tracking-ai', url).href);
   await page.locator('#project-dialog[open]').waitFor();
   assert.equal(await page.locator('#project-title').innerText(), 'theSewer');
+});
+
+test('projects with private or local builds show screenshots without sending visitors to a repository', async t => {
+  const page = await browser.newPage();
+  t.after(() => page.close());
+  for (const slug of ['gwangalli', 'wallbreak-home', 'deadlane-aftershift', 'scrollquota']) {
+    await page.goto(new URL('#project/' + slug, url).href);
+    const dialog = page.locator('#project-dialog[open]');
+    await dialog.waitFor();
+    assert.equal(await dialog.locator('.dialog-actions a').count(), 0);
+    for (const href of await dialog.locator('a').evaluateAll(links => links.map(link => link.href))) {
+      assert.equal(new URL(href).origin, new URL(url).origin);
+    }
+    const screenshots = dialog.locator('.case-screen img');
+    assert.ok(await screenshots.count() >= 1);
+    for (const screenshot of await screenshots.all()) await screenshot.evaluate(image => image.decode());
+  }
 });
 
 test('both project grids share their layout and the featured case screens open at full size', async t => {

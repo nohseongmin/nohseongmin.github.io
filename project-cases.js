@@ -131,5 +131,66 @@ window.portfolioCases = {
       ['설계', '메시지를 읽을 수 있는지, 배포본을 식별할 수 있는지, 픽셀이 달라졌는지를 별도 항목으로 판정합니다.'],
       ['검증', '합성 이미지 한 장(1024 × 768)으로 수행한 자체 시험에서 배포본 식별자는 JPEG 품질 40으로 재압축한 경우와 0.5배 축소한 경우에 각각 검출됐습니다. 네 변에서 각각 10%를 자른 경우에는 검출되지 않았습니다.']
     ]
+  },
+  ophey: {
+    demo: ['사운드보드 연주하기', 'https://ophey.vercel.app/'],
+    screenshots: [
+      { src: 'art/cases/ophey.webp', alt: '옵헤이 런치패드의 효과음 패드와 볼륨 조절기', caption: '패드를 눌러 효과음을 재생하는 런치패드. 상단에서 메이커로 전환할 수 있습니다.' }
+    ]
+  },
+  vibeguard: {
+    demo: ['프로그램 시연 영상', 'https://www.youtube.com/watch?v=GERfCmueRww'],
+    screenshots: [
+      { src: 'art/cases/vibeguard.webp', alt: 'VibeGuard의 검사 실행과 이전 검사 결과 메뉴', caption: '검사할 프로젝트를 선택하거나 이전 검사 결과를 다시 여는 시작 화면입니다.' }
+    ]
+  },
+  refuel: {
+    demo: ['대시보드 체험', 'https://nohseongmin.github.io/Refuel/#demo'],
+    screenshots: [
+      { src: 'art/cases/refuel.webp', alt: '사용 한도 초기화 타이머와 날짜별 활동을 보여 주는 Refuel 대시보드', caption: '공개 데모의 예시 사용량입니다. 날짜별 활동과 토큰 사용 내역을 한 화면에서 살펴봅니다.' }
+    ]
+  },
+  'git-gardener': {
+    demo: ['Windows 배포본', 'https://github.com/nohseongmin/git-gardener/releases/latest'],
+    screenshots: [
+      { src: 'art/cases/git-gardener.webp', alt: 'Git Gardener의 저장소 목록과 작업 일정 설정', caption: '관리 화면에 예시 저장소를 등록한 모습입니다. 여기서 작업 일정과 개선 유형을 고릅니다.' }
+    ]
+  },
+  scrollquota: {
+    screenshots: [
+      { src: 'art/cases/scrollquota.webp', alt: '하루 한도 30개 중 23개가 남은 ScrollQuota 대시보드', caption: '앱 대시보드의 데모 화면입니다. 하루 한도와 오늘 남은 영상 수를 확인합니다.' },
+      { src: 'art/cases/scrollquota-lock.webp', alt: '오늘의 영상 한도를 모두 사용했을 때 표시되는 Android 차단 화면', caption: 'Android 빌드에서 일일 한도에 도달한 모습입니다.' }
+    ]
+  },
+  'songeum-lab': {
+    demo: ['손금연구소 열기', 'https://nohseongmin.github.io/songeum-lab/'],
+    screenshots: [
+      { src: 'art/cases/songeum-lab.webp', alt: '손금연구소의 왼손·오른손 선택과 사진 입력 화면', caption: '손을 고르고 사진을 불러온 뒤, 안내에 따라 손금 세 줄을 그립니다.' }
+    ]
+  },
+  'mixtape-studio': {
+    demo: ['Windows 배포본', 'https://github.com/nohseongmin/mixtape-studio/releases/latest'],
+    screenshots: [
+      { src: 'art/cases/mixtape-studio.webp', alt: '곡 링크와 표지, 앨범 정보를 넣는 Mixtape Studio 편집 화면', caption: '곡 링크를 추가하고 완성된 MP3에 들어갈 앨범 정보를 편집하는 화면입니다.' }
+    ]
+  },
+  gwangalli: {
+    links: [['배경 모델과 원경 사진 출처', 'art/cases/gwangalli-credits.txt']],
+    screenshots: [
+      { src: 'art/cases/gwangalli.webp', alt: '낮의 광안리 백사장에서 바라본 바다와 광안대교', caption: 'Roblox에서 촬영한 낮의 광안리 해변. 거리·교량 기반 모델 © 부산광역시·(재)부산정보산업진흥원.' },
+      { src: 'art/cases/gwangalli-night.webp', alt: '밤바다 건너 조명이 켜진 광안대교', caption: '밤에는 다리의 조명이 바다 건너로 보입니다.' }
+    ]
+  },
+  'wallbreak-home': {
+    screenshots: [
+      { src: 'art/cases/wallbreak-home.webp', alt: '이층 침대와 세면대가 놓인 감방 안쪽', caption: '플레이어가 출발하는 감방입니다.' },
+      { src: 'art/cases/wallbreak-home-weapon.webp', alt: '밀수상의 무기 상자에서 대형 망치를 획득한 모습', caption: '무기 상자를 연 뒤 획득한 망치를 확인하는 화면입니다.' }
+    ]
+  },
+  'deadlane-aftershift': {
+    screenshots: [
+      { src: 'art/cases/deadlane-aftershift.webp', alt: '사막 도로에서 감염자 무리를 향해 달리는 차량', caption: 'Windows 0.8.4 빌드의 사막 주행 장면입니다.' },
+      { src: 'art/cases/deadlane-aftershift-upgrade.webp', alt: '주행 중 차량과 무장 업그레이드 세 가지를 고르는 화면', caption: '주행 중 얻은 보상으로 다음 강화를 선택합니다.' }
+    ]
   }
 };

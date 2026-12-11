@@ -79,6 +79,66 @@
       category: '이미지 검증', technology: 'FastAPI',
       detail: '이미지에 암호화한 메시지와 배포본 식별자를 넣고 픽셀 해시에 전자서명합니다. 세 결과를 분리해 보여주는 웹 서비스입니다.',
       stack: ['Python', 'FastAPI', 'NumPy', 'Pillow', 'SQLite', 'Ed25519']
+    },
+    {
+      slug: 'ophey', areas: ['service'],
+      category: '사운드보드', technology: 'Web Audio',
+      detail: '소리 패드를 직접 연주하거나 메이커에서 재생 순서를 정해 나만의 패턴을 만들 수 있습니다.',
+      stack: ['JavaScript', 'HTML', 'Web Audio API']
+    },
+    {
+      slug: 'vibeguard', areas: ['app'],
+      category: '개발 도구', technology: 'Python',
+      detail: '프로젝트 폴더를 검사해 코드 패턴과 의존성에서 발견한 항목을 정리합니다. 터미널에서 바로 읽거나 HTML 보고서로 열 수 있습니다.',
+      stack: ['Python', 'CLI', 'SARIF']
+    },
+    {
+      slug: 'refuel', areas: ['app', 'data'],
+      category: '데스크톱 앱', technology: 'Python',
+      detail: 'Claude Code의 로컬 로그를 읽어 날짜별 토큰 사용량과 예상 초기화 시각을 표시합니다. Windows 트레이와 휴대폰 대시보드에서도 남은 시간을 확인할 수 있습니다.',
+      stack: ['Python', 'Windows', 'Android']
+    },
+    {
+      slug: 'git-gardener', areas: ['app'],
+      category: '개발 도구', technology: 'Windows',
+      detail: '트레이 앱에 저장소를 등록하면 별도 작업 폴더에서 변경 사항을 만들고 GitHub에 풀 리퀘스트를 엽니다. 개발자가 변경 내용을 읽고 병합을 결정합니다.',
+      stack: ['C#', '.NET', 'GitHub CLI']
+    },
+    {
+      slug: 'scrollquota', areas: ['app'],
+      category: '모바일 앱', technology: 'Android',
+      detail: 'Android에서 쇼츠·릴스·틱톡을 넘기는 횟수를 기기 안에서 셉니다. 시청 중에는 남은 개수를 작게 띄우고, 정한 개수에 도달하면 차단 화면을 표시합니다.',
+      stack: ['React Native', 'Expo', 'Android']
+    },
+    {
+      slug: 'songeum-lab', areas: ['service'],
+      category: '웹 서비스', technology: 'JavaScript',
+      detail: '사진 위에 직접 그린 선의 길이와 굽은 정도를 바탕으로 전통 손금 풀이를 보여 주는 오락용 웹 앱입니다. 사진과 선은 기기 안에서 처리합니다.',
+      stack: ['JavaScript', 'Canvas', 'HTML']
+    },
+    {
+      slug: 'mixtape-studio', areas: ['app'],
+      category: '오디오 편집', technology: 'Windows',
+      detail: '재생 목록에서 곡 앞뒤의 무음을 다듬고 한 파일로 이어 붙입니다. 제목과 아티스트, 앨범 표지를 함께 저장해 음악 플레이어에서 다시 들을 수 있습니다.',
+      stack: ['Python', 'FFmpeg', 'Windows']
+    },
+    {
+      slug: 'gwangalli', areas: ['game'],
+      category: '소셜 월드', technology: 'Roblox',
+      detail: '파도가 모래 위에 그린 선을 지우는 광안리 해변을 만들었습니다. 돗자리를 펴고 앉거나, 게임 속 휴대폰 카메라로 바다와 친구들의 모습을 찍을 수 있습니다.',
+      stack: ['Roblox Studio', 'Luau']
+    },
+    {
+      slug: 'wallbreak-home', areas: ['game'],
+      category: '협동 게임', technology: 'Roblox',
+      detail: '플레이어들이 한 벽에 가한 피해를 합산하는 협동 게임입니다. 라운드에서 번 골드로 무기를 얻고 강화하며, 챕터를 완주하면 다음 구역의 포탈이 열립니다.',
+      stack: ['Roblox Studio', 'Luau']
+    },
+    {
+      slug: 'deadlane-aftershift', areas: ['game'],
+      category: '차량 액션', technology: 'Unity',
+      detail: '차고에서 차를 고른 뒤 전장으로 나섭니다. 드리프트와 니트로로 속도를 조절하고, 주행 중 얻은 보상으로 차량을 강화할 수 있습니다.',
+      stack: ['Unity', 'C#', 'Windows']
     }
   ];
 
