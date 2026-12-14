@@ -88,7 +88,7 @@ test('the archive features the three selected works and preserves the tracking A
 test('projects with private or local builds show screenshots without sending visitors to a repository', async t => {
   const page = await browser.newPage();
   t.after(() => page.close());
-  for (const slug of ['gwangalli', 'wallbreak-home', 'deadlane-aftershift', 'scrollquota']) {
+  for (const slug of ['gwangalli', 'wallbreak-home', 'scrollquota']) {
     await page.goto(new URL('#project/' + slug, url).href);
     const dialog = page.locator('#project-dialog[open]');
     await dialog.waitFor();
@@ -112,13 +112,19 @@ test('both project grids share their layout and case covers open at full size', 
       grids.map(grid => getComputedStyle(grid).gridTemplateColumns.split(' ').length)
     ), [columns, columns]);
   }
-  for (const slug of ['ggk', 'albasafe', 'pairing-buddy', 'vs-arena', 'NOCAP-Extension', 'stonks-atlas', 'typing-royale', 'noctone']) {
+  for (const slug of ['ggk', 'albasafe', 'pairing-buddy', 'vs-arena', 'NOCAP-Extension', 'stonks-atlas', 'typing-royale', 'deadlane-aftershift', 'noctone']) {
     const card = page.locator('[data-project="' + slug + '"]');
     const cover = await card.locator('img.project-cover').getAttribute('src');
     await card.click();
     const screens = page.locator('#project-dialog .case-screen');
     assert.ok(await screens.count() >= (['ggk', 'albasafe'].includes(slug) ? 2 : 1));
     assert.equal(await screens.first().locator('a').getAttribute('href'), cover);
+    if (slug === 'deadlane-aftershift') {
+      const repo = 'https://github.com/nohseongmin/deadlane-aftershift';
+      assert.equal(await page.locator('#project-dialog .dialog-repo').getAttribute('href'), repo);
+      assert.equal(await page.locator('#project-dialog .dialog-demo').getAttribute('href'),
+        repo + '/releases/download/v0.8.4/DEADLANE-Aftershift-0.8.4-Win64.zip');
+    }
     if (slug === 'noctone') {
       const studio = page.getByRole('link', { name: 'Noctone 스튜디오 열기' });
       assert.equal(await studio.getAttribute('href'), 'https://noctone.pages.dev/');
