@@ -137,8 +137,8 @@
     {
       slug: 'deadlane-aftershift', areas: ['game'],
       category: '차량 액션', technology: 'Unity',
-      detail: '차고에서 차를 고른 뒤 전장으로 나섭니다. 드리프트와 니트로로 속도를 조절하고, 주행 중 얻은 보상으로 차량을 강화할 수 있습니다.',
-      stack: ['Unity', 'C#', 'Windows']
+      detail: '세단, 바이크, 밴 중 하나를 골라 사막이나 항만을 달립니다. 드리프트로 니트로를 채우고, 좀비가 떨어뜨린 수정을 모아 차량을 강화합니다. 9분에 나타나는 보스를 쓰러뜨리면 10분에 탈출구가 열립니다.',
+      stack: ['Unity 6', 'C#', 'Windows x64']
     },
     {
       slug: 'noctone', areas: ['service'],

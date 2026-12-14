@@ -211,6 +211,15 @@ window.portfolioCases = {
     ]
   },
   'deadlane-aftershift': {
+    demo: ['Windows 데모 다운로드 · 0.8.4', 'https://github.com/nohseongmin/deadlane-aftershift/releases/download/v0.8.4/DEADLANE-Aftershift-0.8.4-Win64.zip'],
+    facts: [
+      ['주행 구현', '완만한 언덕에서는 바퀴가 지면을 따라가고, 가파른 언덕을 빠르게 넘으면 관성으로 떠오르도록 구현했습니다. 공중에서도 조향과 니트로 가속이 이어집니다.'],
+      ['그래픽·사운드', '저해상도 3D 화면에 직접 만든 비트맵 글꼴과 계기판을 얹었습니다. 엔진음과 타이어 마찰음, 충돌음이 겹쳐도 함께 들리도록 24채널 샘플러를 구현했습니다.']
+    ],
+    links: [
+      ['차량 물리 코드', 'https://github.com/nohseongmin/deadlane-aftershift/blob/main/Assets/Scripts/DriveMotor.cs'],
+      ['차량 3종과 맵 2종의 주행 검증 기록', 'https://github.com/nohseongmin/deadlane-aftershift/blob/history/0.8.4/Playtest/Verification.txt']
+    ],
     screenshots: [
       { src: 'art/cases/deadlane-aftershift.webp', alt: '사막 도로에서 감염자 무리를 향해 달리는 차량', caption: 'Windows 0.8.4 빌드의 사막 주행 장면입니다.' },
       { src: 'art/cases/deadlane-aftershift-upgrade.webp', alt: '주행 중 차량과 무장 업그레이드 세 가지를 고르는 화면', caption: '주행 중 얻은 보상으로 다음 강화를 선택합니다.' }
